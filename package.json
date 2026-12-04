@@ -12,6 +12,8 @@
     "serve": "tsx --disable-warning=ExperimentalWarning server/index.ts",
     "simulate": "tsx --disable-warning=ExperimentalWarning scripts/simulate-traffic.ts",
     "eval": "tsx --disable-warning=ExperimentalWarning flywheel/cli.ts eval",
+    "curate": "tsx --disable-warning=ExperimentalWarning flywheel/cli.ts curate",
+    "curate:review": "tsx --disable-warning=ExperimentalWarning flywheel/cli.ts review",
     "label": "tsx --disable-warning=ExperimentalWarning flywheel/cli.ts label",
     "judge:calibrate": "tsx --disable-warning=ExperimentalWarning flywheel/cli.ts calibrate",
     "flywheel": "tsx --disable-warning=ExperimentalWarning flywheel/cli.ts",

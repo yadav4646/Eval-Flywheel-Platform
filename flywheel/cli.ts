@@ -2,6 +2,8 @@
 // One entry point for the whole flywheel:
 //
 //   eval       run k trials per case, write results/<runId>.json + reports/latest.md
+//   curate     pull production traces -> new golden cases
+//   review     accept/edit/reject curated candidate cases
 //   label      hand-label answers for judge calibration
 //   calibrate  measure judge-vs-human agreement (kappa)
 
@@ -32,6 +34,10 @@ const { positionals, values } = parseArgs({
     label: { type: "string" },
     out: { type: "string" },
     run: { type: "string" },
+    report: { type: "string" },
+    source: { type: "string" },
+    since: { type: "string" },
+    "dry-run": { type: "boolean" },
     n: { type: "string" },
     labeler: { type: "string" },
   },
@@ -64,6 +70,18 @@ async function main() {
       console.log(`\nResults: ${path}`);
       break;
     }
+    case "curate": {
+      const { curate } = await import("./curate/curate");
+      const report = await curate({ mock, source: values.source as "braintrust" | "local" | undefined, since: values.since, dryRun: !!values["dry-run"] });
+      if (values.report) writeFileSync(values.report, report + "\n");
+      console.log(report);
+      break;
+    }
+    case "review": {
+      const { review } = await import("./curate/review");
+      await review();
+      break;
+    }
     case "label": {
       const { labelCli } = await import("./label/cli");
       await labelCli({ runPath: values.run ?? latestRunPath(), n: Number(values.n ?? 20), labeler: values.labeler });
@@ -78,7 +96,7 @@ async function main() {
       break;
     }
     default:
-      console.log(`Usage: tsx flywheel/cli.ts <eval|label|calibrate> [--mock] [--k N] ...
+      console.log(`Usage: tsx flywheel/cli.ts <eval|curate|review|label|calibrate> [--mock] [--k N] ...
 See README.md for every flag.`);
       process.exit(cmd ? 1 : 0);
   }

@@ -19,7 +19,7 @@ This repo is built in 10 phases, one commit each:
 | ✅ 5 | k-trial eval runner: pass@k, pass^k, flaky cases, run fingerprints |
 | ✅ 6 | Human labeling + LLM judge calibration (weighted Cohen's κ) |
 | ✅ 7 | Production tracing (Braintrust), feedback API, web UI, traffic simulator |
-| 8 | Auto-curation: production traces → golden dataset |
+| ✅ 8 | Auto-curation: production traces → golden dataset |
 | 9 | Regression attribution + CI gate logic |
 | 10 | GitHub Actions (CI gate + nightly curation), baseline, full docs |
 
@@ -67,4 +67,14 @@ Generate realistic traffic before real users exist:
 
 ```bash
 npm run simulate -- --mock
+```
+
+Turn traces into new test cases (`--dry-run` previews without writing). New cases enter as *candidates*: they run in every eval but don't block CI until a person accepts them with `curate:review`:
+
+```bash
+npm run curate -- --mock --dry-run
+```
+
+```bash
+npm run curate:review
 ```
