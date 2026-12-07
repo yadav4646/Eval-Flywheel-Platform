@@ -20,7 +20,7 @@ This repo is built in 10 phases, one commit each:
 | ✅ 6 | Human labeling + LLM judge calibration (weighted Cohen's κ) |
 | ✅ 7 | Production tracing (Braintrust), feedback API, web UI, traffic simulator |
 | ✅ 8 | Auto-curation: production traces → golden dataset |
-| 9 | Regression attribution + CI gate logic |
+| ✅ 9 | Regression attribution + CI gate logic |
 | 10 | GitHub Actions (CI gate + nightly curation), baseline, full docs |
 
 ## Quick start (so far)
@@ -77,4 +77,18 @@ npm run curate -- --mock --dry-run
 
 ```bash
 npm run curate:review
+```
+
+Save a baseline, then gate a new run against it and explain any drop:
+
+```bash
+npm run baseline:update -- --mock
+```
+
+```bash
+npm run eval -- --mock --ci && npm run gate
+```
+
+```bash
+npm run attribute
 ```
